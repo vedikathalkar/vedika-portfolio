@@ -1,0 +1,129 @@
+/* =======================
+   HERO SECTION – Updated
+   ======================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* =======================
+   LEFT SIDE (Background)
+   ======================= */
+.left {
+  background: url("/bg.svg") center center / cover no-repeat;
+  position: relative;
+}
+
+/* =======================
+   RIGHT SIDE (Content)
+   ======================= */
+.right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+  background: rgba(245, 245, 220, 0.95); /* Soft beige */
+  color: #000;
+  text-align: left;              /* <-- Ensures left alignment */
+}
+
+.name {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #000;
+}
+
+.role {
+  margin-top: 1rem;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: #111;
+  text-align: left;             /* <-- Ensure aligned correctly */
+}
+
+.desc {
+  margin-top: 1.2rem;
+  max-width: 550px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+  text-align: left;             /* <-- Ensures paragraph aligns left */
+}
+
+/* =======================
+   BUTTON
+   ======================= */
+.btn {
+  margin-top: 2rem;
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  border: 1.5px solid #111;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #111;
+  text-decoration: none;
+  transition: 0.3s ease;
+  text-align: center;
+  width: fit-content;  /* prevents full width stretch */
+}
+
+.btn:hover {
+  background: #111;
+  color: beige;
+}
+
+/* =======================
+   MOBILE VIEW
+   ======================= */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .right {
+    padding: 2rem;
+    text-align: left !important;
+  }
+
+  .name {
+    font-size: 2.6rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .right {
+    padding: 1.5rem;
+  }
+
+  .name {
+    font-size: 2.2rem;
+  }
+
+  .desc {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    padding: 0.8rem 1.6rem;
+    font-size: 0.85rem;
+  }
+}
+
+.role {
+  margin-top: 1rem;
+  margin-bottom: 0.8rem;   /* reduce gap */
+}
+
+.desc {
+  margin-top: 0.5rem !important;  /* remove excess space */
+}

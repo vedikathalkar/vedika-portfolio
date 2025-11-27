@@ -1,0 +1,80 @@
+.footer {
+  width: 100%;
+  padding: 30px 40px;
+  background: #111;
+  color: white;
+  text-align: center;
+  border-top: 2px solid #8E1617; /* matches your theme */
+}
+
+/* Center Name at Top */
+.centerTop {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Bottom Row — left + right */
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;         /* prevents elements going to corners */
+  width: 100%;
+}
+
+/* Left Side (phone) */
+.left {
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* Right Side (links) */
+.right {
+  display: flex;
+  gap: 20px;
+}
+
+.right a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.right a:hover {
+  color: #8E1617;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+  .bottomRow {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .right {
+    gap: 14px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .bottomRow {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .left {
+    font-size: 0.9rem;
+  }
+}

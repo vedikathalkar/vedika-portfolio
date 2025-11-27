@@ -1,0 +1,245 @@
+/* ──────────────────────────────────────────────────────────────
+   MAIN SECTION
+   ────────────────────────────────────────────────────────────── */
+.projects {
+  width: 100%;
+  min-height: 100vh;
+  padding: 80px 20px;
+  background-color: #8e1617;
+  color: #f6f0f0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Heading */
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #dad6d6;
+  margin-bottom: 50px;
+  position: relative;
+  letter-spacing: 1px;
+}
+
+.title::after {
+  content: "";
+  width: 90px;
+  height: 5px;
+  background: linear-gradient(90deg, #dad6d6, #a52a2a);
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(218, 214, 214, 0.6);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   GRID & CARD WRAPPER
+   ────────────────────────────────────────────────────────────── */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  perspective: 1500px;
+}
+
+.cardWrapper {
+  width: 340px;
+  height: auto;              /* 🔥 FIXED - auto height */
+  min-height: 460px;         /* safe minimum */
+  cursor: pointer;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   3D FLIPPER
+   ────────────────────────────────────────────────────────────── */
+.flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Shared front/back */
+.cardFront,
+.cardBack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: #fff;
+  color: #8e1617;
+}
+
+/* FRONT */
+.projectImage {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.projectImage:hover {
+  transform: scale(1.05);
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 12px 0;
+  color: #444;
+  flex-grow: 1;
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  justify-content: center;
+}
+
+.techTag {
+  background: #8e1617;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* BACK */
+.cardBack {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  color: #333;
+  text-align: center;
+}
+
+.cardBack h4 {
+  font-size: 1.3rem;
+  color: #8e1617;
+  margin-bottom: 14px;
+}
+
+.cardBack p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.backButton {
+  margin-top: 16px;
+  padding: 10px 20px;
+  background: transparent;
+  color: #8e1617;
+  border: 2px solid #8e1617;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.backButton:hover {
+  background: #8e1617;
+  color: #fff;
+}
+
+/* GitHub Button */
+.githubButton {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 24px;
+  background-color: #8e1617;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.95rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.githubButton:hover {
+  background-color: #a52a2a;
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.modalImage {
+  max-width: 90%;
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   RESPONSIVE
+   ────────────────────────────────────────────────────────────── */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.4rem;
+    margin-bottom: 40px;
+  }
+
+  .cardWrapper {
+    width: 300px;
+    min-height: 420px;
+  }
+
+  .projectImage {
+    height: 160px;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .title {
+    font-size: 2rem;
+    margin-bottom: 35px;
+  }
+
+  .cardWrapper {
+    width: 90%;
+    min-height: auto;
+  }
+
+  .techList {
+    gap: 6px;
+  }
+
+  .techTag {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+}

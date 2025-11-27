@@ -1,0 +1,205 @@
+/* ====================== Skills.css – Clean + Simple Edition ====================== */
+
+:root {
+  --primary: #8E1617;
+  --primary-dark: #6b1112;
+  --primary-light: #c0392b;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --text: #333;
+  --border-radius: 16px;
+  --transition: all 0.3s ease;
+}
+
+/* Main Section */
+.skills-section {
+  padding: 100px 20px;
+  min-height: 110vh;               /* balanced size */
+  background: #fff8f2;             /* simple beige background */
+  text-align: center;
+  position: relative;
+}
+
+/* ===== SKILLS HEADING (Same as Certificates) ===== */
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Underline */
+.section-title::after {
+  content: '';
+  width: 80px;
+  height: 5px;
+  background: linear-gradient(90deg, #8E1617, #c0392b);
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+}
+
+/* Category Containers */
+.skills-category {
+  margin-bottom: 60px;
+}
+
+.skills-subtitle {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+/* Category description */
+.skills-category p {
+  color: var(--text);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+/* Hard Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+  margin-top: 30px;
+}
+
+/* Skill Cards */
+.skill-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(142, 22, 23, 0.15);
+  border-radius: var(--border-radius);
+  padding: 28px 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: var(--transition);
+}
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 20px 40px rgba(142,22,23,0.25);
+}
+
+.skill-card h4 {
+  margin-bottom: 14px;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* Progress Bar */
+.progress-bar {
+  background: rgba(0,0,0,0.1);
+  height: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(142,22,23,0.12);
+  margin: 14px 0;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  width: var(--level, 0%);
+  background: linear-gradient(90deg, var(--primary), #e74c3c, #ff6b6b);
+  border-radius: 10px;
+}
+
+/* Skill level label */
+.skill-card p {
+  margin-top: 8px;
+  font-weight: bold;
+  color: var(--primary-dark);
+}
+
+/* Soft Skills Grid */
+.soft-skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+/* Soft Skill Pills */
+.soft-skill {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.soft-skill:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-7px) scale(1.1);
+  box-shadow: 0 15px 30px rgba(142,22,23,0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .soft-skill { padding: 10px 20px; font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: 2.4rem; }
+}
+
+
+/* ==================== SKILLS MOBILE ==================== */
+@media (max-width: 768px) {
+  .skills-section {
+    padding: 90px 16px;
+    min-height: auto;
+  }
+
+  .skills-category {
+    margin-bottom: 50px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .skill-card {
+    padding: 20px 16px;
+  }
+
+  .soft-skills-grid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+  .soft-skill {
+    padding: 10px 18px;
+    font-size: 0.95rem;
+  }
+}
